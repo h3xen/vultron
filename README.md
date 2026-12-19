@@ -61,7 +61,7 @@ Konta GPE Gdańsk mogą korzystać z opcjonalnego dostawcy `gdansk`. Konfiguracj
 - [@KamillJot](https://github.com/KamillJot) — wsparcie dla [GPE Gdańsk](GDANSK.md)
 
 ##
- **Wersja:** 7.3.0 \
+ **Wersja:** 7.4.0 \
 **Nazwa Kodowa:** [Garn](https://en.wikipedia.org/wiki/Space_adaptation_syndrome#:~:text=Garn%20scale) 🚀🚀
 
 
@@ -107,7 +107,7 @@ Sprawdź ręcznie logowanie w oryginalnym dzienniku przez W W W.
 ## ✨ Główne Funkcje
 
 - 👨‍👩‍👧‍👦 **Multi-Student Support:** Automatyczne wykrywanie wszystkich(wszystkie dzieci nasze są) dzieci przypisanych do konta rodzica. Każde dziecko otrzymuje własny zestaw sensorów (np. `adam_nowak`, `jan_kowalski`).
-- 📅 **Profesjonalny Plan Lekcji:** Klasyczny układ tabelaryczny z nawigacją tygodniową (poprzedni / obecny / następny — łącznie 3 tygodnie). Możliwość dodawania własnych zajęć. Opisane w [Changelog](vultron/CHANGELOG.md) 6.4.0
+- 📅 **Profesjonalny Plan Lekcji:** Czytelna siatka tygodnia (kolor i ikona przedmiotu, na telefonie widok jednego dnia) z nawigacją tygodniową (poprzedni / obecny / następny — łącznie 3 tygodnie). Możliwość dodawania własnych zajęć. Opisane w [Changelog](vultron/CHANGELOG.md) 6.4.0
 - 📈 **Monitoring Ocen:** Śledzenie ocen cząstkowych z systemem powiadomień o nowych wpisach i zmianach. Zakładka **KOŃCOWE** pokazuje oceny proponowane i końcowe z automatycznie wyliczonymi średnimi (bez Zachowania).
 - 💬 **Uwagi i Pochwały:** Pełny wgląd w zachowanie ucznia z podziałem na wpisy pozytywne, negatywne oraz informacyjne.
 - ✉️ **Centrum Wiadomości:** Licznik wiadomości nieprzeczytanych i wszystkich wraz z listą ostatnich nadawców i tematów.
@@ -264,12 +264,20 @@ i upewnij się, że wpisy dla Vultrona są obecne na liście.
 
 Po uruchomieniu dodatku sensory zostaną utworzone automatycznie (np. `sensor.vultron_oceny_jan_kowalski`). Dodaj nową kartę (Manual Card) na swoim Dashboardzie, korzystając z poniższych wzorów:
 
-### 📅 Plan Lekcji (Tabelaryczny z nawigacją)
+### 📅 Plan Lekcji (siatka tygodnia z nawigacją)
 ```yaml
 type: custom:vultron-card
 entity: sensor.vultron_plan_jan_kowalski_curr
-freq_entity: sensor.vultron_freq_jan_kowalski
+freq_entity: sensor.vultron_freq_jan_kowalski          # opcjonalnie: znaczniki frekwencji
+tests_entity: sensor.vultron_terminarz_jan_kowalski    # opcjonalnie: sprawdziany i zadania na planie
 ```
+
+- **Nagłówek** pokazuje trwającą albo najbliższą lekcję. Dzisiejszy dzień i trwająca lekcja są pomarańczowe.
+- **Dotknięcie kafelka** rozwija pełną nazwę, godziny, salę i nauczyciela.
+- **Dyżury i konsultacje** (np. dyżur pedagoga) oraz inne wpisy dłuższe niż 100 minut są pod przyciskiem „Dyżury”, żeby nie rozrywały siatki. Własne zajęcia z kalendarza zawsze są w siatce.
+- **Szerokość karty decyduje o układzie:** poniżej 600 px widać jeden dzień z zakładkami, a poniżej 1000 px (tablet) etykiety „zastępstwo” i „odwołane” zastępują ikony w rogu kafelka.
+- **`simple-swipe-card`:** ustaw `auto_height: true`. Bez tego karuzela rozciąga plan do wysokości najdłuższej karty i pojawia się pasek przewijania.
+
 #### 🔜 Automatyczny podgląd następnego tygodnia (opcjonalnie)
 
 Domyślnie karta pokazuje bieżący tydzień (do niedzieli). Jeśli chcesz, żeby od określonego dnia i godziny sama pokazała plan na następny tydzień (np. od piątku wieczorem), dodaj `next_week_from`:
@@ -288,10 +296,10 @@ next_week_from:
 | `day` | `pon`, `wt`, `sr`, `czw`, `pt`, `sob`, `nie` | dzień, od którego karta przełącza się na następny tydzień |
 | `hour` | `0`–`23` (opcjonalnie, domyślnie `0`) | godzina w tym dniu |
 
-- Gdy karta przełączy się sama, w nagłówku pojawi się znacznik **`[SYMULATOR]`**, żeby było jasne, że to automatyczny podgląd następnego tygodnia, a nie bieżący tydzień.
+- W nagłówku zawsze widać daty i opis „ten tydzień” albo „następny tydzień”.
 - Przełączenie obowiązuje do poniedziałku 00:00. Przyciskami nawigacji nadal można przejść do innego tygodnia.
 - To zmiana wyłącznie wyglądu karty: nie wpływa na dane ani na sensory.
-- Stan jest sprawdzany przy załadowaniu karty. Pulpit otwarty od piątku 19:00 przełączy się dopiero po odświeżeniu strony.
+- Otwarty pulpit przełącza się sam, bez odświeżania strony (do 30 sekund po ustawionej godzinie).
 - Opcja działa tylko w `vultron-card` (plan szkolny). W karcie planu przedszkola jej nie ma.
 
 

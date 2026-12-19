@@ -1,4 +1,12 @@
 # 🧩 Changelog
+## **7.4.0 - Garn (fork h3xen)** — 2026-12-19
+- **Plan lekcji (karta): nowy, czytelniejszy wygląd** — siatka z kolorem i ikoną przedmiotu, dzisiejszy dzień i trwająca lekcja na pomarańczowo, w nagłówku „Teraz” albo „Następna” lekcja. Na telefonie widok jednego dnia z zakładkami, na tablecie węższe kafelki z ikonami statusów. Dotknięcie kafelka pokazuje pełne dane. Dotychczasowa konfiguracja karty działa bez zmian.
+- **Plan lekcji: dyżury pedagoga poza siatką** — kilkugodzinne dyżury i konsultacje tworzyły osobne wiersze między lekcjami. Teraz są pod przyciskiem „Dyżury”.
+- **Plan lekcji: opcja `tests_entity`** — po podaniu sensora terminarza karta oznacza lekcje ze sprawdzianem lub zadaniem.
+- **Plan lekcji: `next_week_from` działa bez odświeżania strony**, a zamiast znacznika `[SYMULATOR]` nagłówek pokazuje daty i „następny tydzień”.
+- **Usunięte:** zmienne CSS `--vp-*` i klasy `vp-*` starej karty (z 7.2.2). Własne style card-mod, które ich używały, przestaną działać.
+- **Testy:** dyżury poza siatką, długie zajęcia z kalendarza w siatce, `next_week_from`, etykiety sprawdzianów.
+
 ## **7.3.0 - Garn (fork h3xen)** — 2026-11-09
 - **Opcja `refresh_times`** — lista stałych godzin (`HH:MM`, np. `08:00`, `12:00`), o których dodatek pobiera dane z dziennika. Gdy podana, zastępuje odstęp `refresh_minutes` i przerwy nocne/weekendowe; puste = zachowanie jak dotąd.
 

@@ -38,6 +38,7 @@ class Element {
     return this.nodes.get(selector);
   }
   querySelectorAll() { return []; }
+  attachShadow() { return (this.shadowRoot = new Element()); }
   addEventListener() {}
   removeEventListener() {}
   appendChild(child) { this.children.push(child); return child; }
@@ -167,7 +168,7 @@ const meeting = (data) => ({ data, godzina: '17:00', sala: PAYLOAD, opis: PAYLOA
 
 const CASES = {
   'vultron-card.js': {
-    config: { entity: 'sensor.plan_curr', freq_entity: 'sensor.freq' },
+    config: { entity: 'sensor.plan_curr', freq_entity: 'sensor.freq', tests_entity: 'sensor.terminarz' },
     states: {
       ...weeks('sensor.plan', {
         lekcje: [...DAYS.map((d) => ({ d, g: '08:00-08:45', p: PAYLOAD, s: PAYLOAD, n: PAYLOAD, st: PAYLOAD })),
@@ -175,6 +176,7 @@ const CASES = {
           { d: PAYLOAD, g: '08:00-08:45', p: PAYLOAD, s: PAYLOAD, n: PAYLOAD, st: PAYLOAD }],
         dni_wolne: [{ d: TODAY, n: PAYLOAD }] }),
       'sensor.freq': st({ wpisy: DAYS.map((d) => ({ d, t: '08:00', k: 2 })) }),
+      'sensor.terminarz': st({ lista: DAYS.map((d) => ({ data: d, przedmiot: PAYLOAD, typ: PAYLOAD, opis: PAYLOAD, autor: PAYLOAD })) }),
     },
   },
   'vultron-grades-card.js': {

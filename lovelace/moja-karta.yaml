@@ -13,6 +13,7 @@ cards:
       - type: custom:vultron-card
         entity: sensor.vultron_plan_***_curr
         freq_entity: sensor.vultron_freq_***
+        tests_entity: sensor.vultron_terminarz_***
       - type: custom:vultron-uwagi-card
         entity: sensor.vultron_uwagi_***
         default_sort: desc
